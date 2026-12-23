@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nemui four</title>
+<meta name="description" content="졸린 눈과 두는 3D 사목 / 眠い目と遊ぶ3D四目並べ">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'><rect width='50' height='50' rx='10' fill='%230a0a0a'/><circle cx='25' cy='25' r='14' fill='none' stroke='%23fff' stroke-width='4'/><circle cx='25' cy='25' r='5' fill='%23ff7eb6'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#0d0912;color:#fff;font:16px/1.5 system-ui,"Malgun Gothic","Yu Gothic UI",sans-serif}
+canvas{position:fixed;inset:0;display:block;touch-action:manipulation}
+button{font:inherit;color:#fff;background:#0d0912cc;border:2px solid #fff;border-radius:999px;padding:8px 18px;cursor:pointer;white-space:nowrap}
+button:hover,button[aria-pressed=true]{background:#fff;color:#0d0912}
+button:focus-visible{outline:3px solid #ff7eb6;outline-offset:3px}
+#top{position:fixed;inset:max(12px,env(safe-area-inset-top)) 14px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+#top>*{pointer-events:auto}
+#score{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#score b{color:#ff7eb6}
+.tools{display:flex;gap:8px;margin-left:auto}.tools button{padding:5px 12px;font-size:14px}
+#say{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:92vw;text-align:center;background:#fff;color:#0d0912;font-weight:600;border-radius:16px;padding:9px 20px}
+#end{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#ff7eb6;border-color:#ff7eb6;color:#0d0912;font-weight:700;font-size:18px;padding:11px 28px}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding:24px 16px max(7vh,28px);background:linear-gradient(#0d091200 35%,#0d0912e6 72%);text-align:center}
+h1{font-size:clamp(46px,11vw,92px);line-height:1;font-weight:800;letter-spacing:-.03em}h1 span{color:#ff7eb6}
+.levels{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.levels button{font-size:18px;padding:11px 24px}
+#rule{color:#b9b0c6;font-size:14px}
+.sr{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:480px){#score{font-size:16px;white-space:nowrap}.tools{gap:5px}.tools button{padding:4px 9px;font-size:13px}.levels button{font-size:16px;padding:10px 16px}}
+@media(max-height:500px) and (orientation:landscape){#say{left:14px;transform:none;max-width:26vw}#end{left:auto;right:14px;bottom:20px;transform:none}#title{gap:8px;padding-bottom:14px}h1{font-size:44px}}
+@media(min-aspect-ratio:4/3){#end{left:auto;right:max(14px,7vw);bottom:20px;transform:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="top"><div id="score"></div><div class="tools"><button id="menu"></button><button id="sound" aria-pressed="true">♪</button><button id="lang"></button></div></div>
+<p id="say" role="status" hidden></p>
+<button id="end" hidden></button>
+<div id="cols" class="sr" role="group" hidden></div>
+<main id="title"><h1>nemui <span>four</span></h1><p id="ask"></p><div class="levels"></div><p id="rule"></p></main>
+<script src="solver.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
